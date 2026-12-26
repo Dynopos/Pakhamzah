@@ -153,23 +153,23 @@ const KATEGORI=[['western','Grill','fork'],['kampung','Kampung','leaf'],['jepun'
 // h = harga. h:null bermaksud harga belum diisi, pelanggan nampak "Tanya harga"
 const MENU=[
  {id:'grill',k:'western',n:'Chicken Grill',h:12.9,d:'Ayam grill dengan coleslaw dan fries.',p:1,foto:'gambar/grill.jpg'},
- {id:'golden-egg',k:'jepun',n:'Golden Egg PHC',h:null,d:'Rangup di luar, topping creamy di atas.',t:'Padu',p:1,foto:'gambar/golden-egg.jpg'},
- {id:'satay',k:'kampung',n:'Satay',h:null,d:'Satay ayam atau daging dengan kuah kacang.',p:1,foto:'gambar/satay.jpg',o:[{n:'Pilihan',o:[['Ayam',0],['Daging',0]]}]},
- {id:'teppanyaki',k:'jepun',n:'Teppanyaki Udang',h:null,d:'Udang teppanyaki dengan taugeh dan sos.',p:1,foto:'gambar/teppanyaki.jpg'},
- {id:'kue-tiaw',k:'mee',n:'Char Mamu Kue Tiaw Spesial',h:null,d:'Kue tiaw berkuah pekat dengan telur mata.',t:'Spesial',p:1,foto:'gambar/kue-tiaw.jpg'},
+ {id:'asam-pedas',k:'kampung',n:'Asam Pedas',h:null,d:'Kuah asam pedas yang merah dan pekat.',p:1,foto:'gambar/asam-pedas.jpg'},
  {id:'sushi',k:'jepun',n:'Sushi Dalam Kampung',h:null,d:'Sepinggan sushi pelbagai jenis dengan wasabi dan kicap.',p:1,foto:'gambar/sushi.jpg'},
- {id:'grill-meatball',k:'western',n:'Chicken Grill Meatball',h:19.9,d:'Ayam grill dan meatball, dengan coleslaw dan fries.',p:1,foto:'gambar/grill-meatball.jpg'},
- {id:'double-grill',k:'western',n:'Double Chicken Grill',h:22.9,d:'Dua keping ayam grill, dengan coleslaw dan fries.',p:1,foto:'gambar/double-grill.jpg'},
+ {id:'mee-kari',k:'mee',n:'Mee Kari Telur Puyuh',h:null,d:'Mee berkuah kari dengan telur puyuh.',p:1,foto:'gambar/mee-kari.jpg'},
+ {id:'satay',k:'kampung',n:'Satay',h:null,d:'Satay ayam atau daging dengan kuah kacang.',p:1,foto:'gambar/satay.jpg',o:[{n:'Pilihan',o:[['Ayam',0],['Daging',0]]}]},
+ {id:'lempeng',k:'roti',n:'Lempeng',h:null,d:'Lempeng dengan sambal.',p:1,foto:'gambar/lempeng.jpg'},
+ {id:'golden-egg',k:'jepun',n:'Golden Egg PHC',h:null,d:'Rangup di luar, topping creamy di atas.',t:'Padu',p:1,foto:'gambar/golden-egg.jpg'},
+ {id:'teppanyaki',k:'jepun',n:'Teppanyaki Udang',h:null,d:'Udang teppanyaki dengan taugeh dan sos.',p:1,foto:'gambar/teppanyaki.jpg'},
+ {id:'kue-tiaw',k:'mee',n:'Char Mamu Kue Tiaw Spesial',h:null,d:'Kue tiaw berkuah pekat dengan telur mata.',t:'Spesial',foto:'gambar/kue-tiaw.jpg'},
+ {id:'grill-meatball',k:'western',n:'Chicken Grill Meatball',h:19.9,d:'Ayam grill dan meatball, dengan coleslaw dan fries.',foto:'gambar/grill-meatball.jpg'},
+ {id:'double-grill',k:'western',n:'Double Chicken Grill',h:22.9,d:'Dua keping ayam grill, dengan coleslaw dan fries.',foto:'gambar/double-grill.jpg'},
  {id:'meatball',k:'western',n:'Meatball',h:8.9,d:'Meatball bersalut sos.',foto:'gambar/meatball.jpg'},
  {id:'fries-combo',k:'western',n:'Fries Combo',h:10,d:'Fries, sausage dan nugget.',foto:'gambar/fries-combo.jpg'},
  {id:'kimi-grill',k:'western',n:'Kimi Chicken Grill',h:null,d:'Ayam grill bersalut sos dengan taburan bijan.',foto:'gambar/kimi-grill.jpg'},
- {id:'asam-pedas',k:'kampung',n:'Asam Pedas',h:null,d:'Kuah asam pedas yang merah dan pekat.',foto:'gambar/asam-pedas.jpg'},
  {id:'nasi-jepun',k:'jepun',n:'Nasi Jepun',h:null,d:'Nasi putih dengan lauk dan sayur.',foto:'gambar/nasi-jepun.jpg'},
  {id:'dumpling',k:'jepun',n:'Dumpling',h:null,d:'Dumpling dengan sos pencicah.',foto:'gambar/dumpling.jpg'},
- {id:'mee-kari',k:'mee',n:'Mee Kari Telur Puyuh',h:null,d:'Mee berkuah kari dengan telur puyuh.',foto:'gambar/mee-kari.jpg'},
  {id:'char-kuey-tiaw',k:'mee',n:'Char Kuey Tiaw',h:null,d:'Kuey tiaw goreng.',foto:'gambar/char-kuey-tiaw.jpg'},
  {id:'bakso',k:'mee',n:'Bakso',h:null,d:'Bebola bakso dalam sup panas.',foto:'gambar/bakso.jpg'},
- {id:'lempeng',k:'roti',n:'Lempeng',h:null,d:'Lempeng dengan sambal.',foto:'gambar/lempeng.jpg'},
  {id:'roti-puri',k:'roti',n:'Roti Puri',h:null,d:'Roti puri kembung dengan kuah pencicah.',foto:'gambar/roti-puri.jpg'},
  {id:'tosai',k:'roti',n:'Tosai',h:null,d:'Tosai dengan kuah pencicah.',foto:'gambar/tosai.jpg'},
  {id:'aloe-vera',k:'minum',n:'Air Aloe Vera Berperisa',h:5,d:'Sejuk dan segar. Harga sebotol.',foto:'gambar/aloe-vera.jpg'}
@@ -232,8 +232,8 @@ const drawHome=()=>{if(!S.b||!S.b.d||S.b.d<iso(0))S.b={d:iso(bukaIni()),t:jam(KA
 <div class="pop">${MENU.filter(m=>m.p).map(m=>`<article class="pc ${cuti(m)?'off':''}">${pic(m)}${m.t?`<span class="tag">${m.t}</span>`:''}<h3>${esc(m.n)}</h3><div class="ft">${harga(m)}${butang(m)}</div><button class="op" data-open="${m.id}" aria-label="Lihat ${esc(m.n)}"></button></article>`).join('')}</div></div>
 
 <section class="gold" id="emas"><div class="w"><h2 class="big">Makan-makan dapat emas</h2><div class="two">
-<div class="gc"><div><h3>Loyalty card</h3><p>Kumpul 10 sticker dan tebus Gold Bar 0.10g.</p><div class="stk" role="img" aria-label="Kad 10 sticker">${Array.from({length:10},(_,i)=>`<i class="${i<4?'on':''}">${i<4?ic('fork'):i+1}</i>`).join('')}</div></div>${emas('0.10g')}</div>
-${cabut?`<div class="gc"><div><h3>Cabutan bertuah</h3><p>Setiap belanja RM100 dapat 1 tiket. Peluang menang Gold Bar 1 gram.</p><ul class="tk"><li><b>RM100</b>1 tiket</li><li><b>RM200</b>2 tiket</li><li><b>RM300</b>3 tiket</li></ul><p class="kecil">19 Oktober hingga 31 Disember 2026</p></div>${emas('1g')}</div>`:''}
+<div class="gc"><div><h3>Loyalty card</h3><p>Makan sambil kumpul emas. Kumpul 10 sticker dan tebus Gold Bar 0.10g.</p><div class="stk" role="img" aria-label="Kad 10 sticker">${Array.from({length:10},(_,i)=>`<i class="${i<4?'on':''}">${i<4?ic('fork'):i+1}</i>`).join('')}</div></div>${emas('0.10g')}</div>
+${cabut?`<div class="gc"><div><h3>Cabutan bertuah</h3><p>Setiap belanja RM100 dapat 1 tiket. Peluang menang Gold Bar 1 gram.</p><ul class="tk"><li><b>RM100</b>1 tiket</li><li><b>RM200</b>2 tiket</li><li><b>RM300</b>3 tiket</li></ul><p class="kecil">Dan seterusnya, lagi banyak belanja lagi banyak tiket.</p><p class="kecil">Tempoh promosi: 19 Oktober hingga 31 Disember 2026</p></div>${emas('1g')}</div>`:''}
 </div></div></section>
 
 <div class="w">${KATEGORI.map(([k,n])=>`<section class="kat" id="k-${k}"><h2 class="big">${n}</h2><div class="list">${MENU.filter(m=>m.k===k).map(row).join('')}</div></section>`).join('')}</div>
@@ -243,7 +243,7 @@ ${cabut?`<div class="gc"><div><h3>Cabutan bertuah</h3><p>Setiap belanja RM100 da
 
 <section class="w kat"><h2 class="big">Dari dapur Pak Hamzah</h2><div class="gal">${[['sushi-lebar','Sushi Dalam Kampung','sushi'],['satay','Satay ayam dan daging','satay'],['golden-egg','Golden Egg PHC','golden-egg'],['teppanyaki','Teppanyaki Udang','teppanyaki'],['kue-tiaw','Char Mamu Kue Tiaw Spesial','kue-tiaw']].map(([f,n,id])=>`<button data-open="${id}"><img src="gambar/${f}.jpg" alt="" loading="lazy"><span>${n}</span></button>`).join('')}</div></section>
 
-<section class="kisah"><div class="w"><img src="gambar/papan.jpg" alt="Papan tanda Pak Hamzah Cafe" loading="lazy"><div><h2 class="big">Rasa kampung, memori terindah</h2><p>Buntu fikir nak makan apa malam ni? Di Pak Hamzah Cafe, satu meja boleh order asam pedas, satay, sushi dan chicken grill sekali. Ada pilihan untuk semua orang, dari anak kecil sampai atuk.</p><p><b>#Makan2DapatEmas</b></p></div></div></section>
+<section class="kisah"><div class="w"><img src="gambar/papan.jpg" alt="Papan tanda Pak Hamzah Cafe" loading="lazy"><div><h2 class="big">Malam‑malam jom makan di Pak Hamzah Cafe</h2><p>Buntu fikir nak makan apa? Jom singgah! Ada Chicken Grill, Asam Pedas, Sushi, Mee Kari Telur Puyuh, Satay, Lempeng dan macam‑macam lagi.</p><p>Jom makan sedap, kumpul sticker dan rebut peluang menang emas!</p><p><b>#pakhamzahcafe #makan2dapatemas #cafewajibsinggah #telokmasmelaka</b></p></div></div></section>
 
 <section class="w kat"><h2 class="big">Tiga cara untuk makan</h2><div class="tiga"><div class="box">${ic('pin')}<h3>Makan di kafe</h3><p>Datang ke Telok Mas, Melaka. Boleh order dari meja melalui laman ini.</p></div><div class="box">${ic('bag')}<h3>Ambil sendiri</h3><p>Pilih menu dan masa ambil, hantar order di WhatsApp, kemudian datang ambil.</p></div><div class="box">${ic('moto')}<h3>Penghantaran</h3><p>Cari Pak Hamzah Cafe dalam aplikasi:</p><div class="app"><span style="background:#087f3b;color:#fff">GrabFood</span><span style="background:#ffe600;color:#17110f">MISI</span><span style="background:#c9115f;color:#fff">foodpanda</span></div></div></div></section>
 
