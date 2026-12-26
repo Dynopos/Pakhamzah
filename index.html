@@ -1,19 +1,18 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081329">
 <title>Pak Hamzah Cafe</title>
 <meta name="description" content="Pak Hamzah Cafe, Telok Mas, Melaka. Chicken grill, asam pedas, sushi, satay, mee kari, bakso dan lempeng. Buka Jumaat hingga Selasa, 6.30 petang hingga 11.30 malam. Order dan booking melalui WhatsApp.">
 <link rel="icon" href="gambar/logo.jpg">
-<meta name="claude:search" content="Laman web Pak Hamzah Cafe di Telok Mas, Melaka, gaya app order makanan. Halaman utama panjang dengan banner, semua menu bergambar, promosi loyalty card emas, borang booking ramai-ramai, galeri, soalan lazim, waktu buka dan lokasi. Pesanan dan booking dibuka dalam WhatsApp. Warna ungu, pink, hitam dan kuning. Cafe ordering website, restaurant menu.">
+<meta name="claude:search" content="Laman web Pak Hamzah Cafe di Telok Mas, Melaka, gaya app order makanan. Halaman utama panjang dengan banner, semua menu bergambar, promosi loyalty card emas, borang booking ramai-ramai, galeri, soalan lazim, waktu buka dan lokasi. Pesanan dan booking dibuka dalam WhatsApp. Warna biru gelap dan emas. Cafe ordering website, restaurant menu.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Pak Hamzah Cafe","alternateName":"PHC","slogan":"Rasa Kampung, Memori Terindah","telephone":"+60123282796","address":{"@type":"PostalAddress","streetAddress":"Lot 1409, Jalan Mawar, Kampung Tersusun Bukit Larang","addressLocality":"Telok Mas","addressRegion":"Melaka","addressCountry":"MY"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday","Sunday","Monday","Tuesday"],"opens":"18:30","closes":"23:30"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---utama:linear-gradient(100deg,#7a1fa8,#d61c7d);--gelap:#5f1488;--yellow:#fbcb2d;--black:#1c0f21;
---accent:light-dark(#a3188f,#f58ad0);--bg:light-dark(#faf4f9,#180f1b);--card:light-dark(#fff,#281a2d);--ink:light-dark(#1f1422,#f9f0f8);
---mute:light-dark(#6b5e6b,#bdaabf);--tint:light-dark(#fbe6f5,#47204a);--line:light-dark(#ecdfe9,#402e46)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+--utama:linear-gradient(110deg,#a98545,#e3c57c 55%,#f8e7b0);--atas:#1b1405;--gelap:#14264a;--yellow:#ecd089;--black:#071123;
+--accent:#ecd089;--bg:#0a1730;--card:#112142;--ink:#f4f1e8;--mute:#b4bfd4;--tint:#1c2f57;--line:#2c4068}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,"Segoe UI",system-ui,sans-serif;overflow-x:clip;padding-bottom:86px}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
@@ -22,11 +21,11 @@ h1,h2,h3,p{margin:0}a{color:inherit}svg{display:block}[hidden]{display:none!impo
 .w{max-width:1180px;margin:auto;padding-inline:16px}
 .i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* kepala */
-header{background:var(--utama);color:#fff;position:sticky;top:0;z-index:5}
+header{background:#081329;color:var(--yellow);border-bottom:1px solid #6d5a33;position:sticky;top:0;z-index:5}
 header .w{display:flex;align-items:center;gap:12px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;text-decoration:none;margin-right:auto}
 .logo img{width:46px;height:46px;border-radius:50%;background:#fff}
-.cartb{position:relative;width:46px;height:46px;border-radius:14px;background:var(--gelap);color:#fff;display:grid;place-items:center}
+.cartb{position:relative;width:46px;height:46px;border-radius:14px;background:var(--gelap);color:var(--yellow);display:grid;place-items:center}
 .n{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;border-radius:11px;background:var(--yellow);color:#17110f;font-size:13px;font-weight:700;line-height:22px;text-align:center;padding:0 5px}
 nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--card);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav a{position:relative;display:grid;justify-items:center;gap:2px;padding:10px 0 9px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:500}
@@ -43,18 +42,18 @@ nav a[aria-current]{color:var(--accent);font-weight:600}nav .n{top:3px;right:cal
 .sl>.pic>*{width:100%;height:100%;object-fit:cover}
 .sl>*:not(.pic){position:relative}
 .sl h2{font-size:clamp(25px,7vw,30px);font-weight:900;line-height:1.05;max-width:7.2em}
-.sl p{font-size:14px;margin:8px 0 16px;max-width:11.5em;color:#eaded8}
-.y{background:var(--yellow);color:#17110f;font-weight:700;font-size:15px;border-radius:13px;min-height:46px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.sl p{font-size:14px;margin:8px 0 16px;max-width:11.5em;color:#d6dcea}
+.y{background:var(--utama);color:var(--atas);font-weight:700;font-size:15px;border-radius:13px;min-height:46px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .y .i{width:19px}
 .dots{display:flex;justify-content:center;gap:2px;margin-top:4px}.dots button{height:30px;padding:0 4px}
-.dots i{display:block;width:8px;height:8px;border-radius:4px;background:light-dark(#d3c1d0,#5d4763);transition:width .2s}.dots [aria-current] i{width:26px;background:var(--utama)}
+.dots i{display:block;width:8px;height:8px;border-radius:4px;background:#3d5079;transition:width .2s}.dots [aria-current] i{width:26px;background:var(--utama)}
 /* seksyen */
 .hd{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}.hd h2{font-size:19px;font-weight:700}
 .hd a{color:var(--accent);font-weight:600;font-size:15px;text-decoration:none;padding:10px 0}
 .cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:4px 16px}
 .cats button{flex:0 0 82px;display:grid;justify-items:center;gap:8px;font-size:14px;font-weight:500;padding:0}
 .cats span{width:62px;height:62px;border-radius:50%;background:var(--tint);color:var(--accent);display:grid;place-items:center}
-.cats .i{width:29px;height:29px}.cats button:first-child span,.cats button:hover span{background:var(--utama);color:#fff}
+.cats .i{width:29px;height:29px}.cats button:first-child span,.cats button:hover span{background:var(--utama);color:var(--atas)}
 .pop{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-16px;padding:2px 16px 14px;scroll-padding:16px;scrollbar-width:none}
 .pc{position:relative;flex:0 0 172px;scroll-snap-align:start;background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .pc .pic>*{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:cover}
@@ -62,26 +61,26 @@ nav a[aria-current]{color:var(--accent);font-weight:600}nav .n{top:3px;right:cal
 .pc h3{padding:12px 12px 8px}.op{position:absolute;inset:0;width:100%;z-index:1;border-radius:20px;outline-offset:-3px!important}
 .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto}.pc .ft{padding:0 10px 10px 12px}
 .ft b{color:var(--accent);font-size:17px}
-.add{position:relative;z-index:2;width:44px;height:44px;border-radius:14px;background:var(--utama);color:#fff;display:grid;place-items:center}.add:active{scale:.92}
+.add{position:relative;z-index:2;width:44px;height:44px;border-radius:14px;background:var(--utama);color:var(--atas);display:grid;place-items:center}.add:active{scale:.92}
 .tag{font-size:13px;font-weight:600;border-radius:8px;padding:2px 9px;background:var(--yellow);color:#17110f;justify-self:start}
-.pc .tag{position:absolute;top:10px;left:10px;background:var(--utama);color:#fff}
-.visit{background:var(--utama);color:#fff;margin-top:28px;padding-block:30px}
+.pc .tag{position:absolute;top:10px;left:10px}
+.visit{background:#081329;color:#fff;border-top:1px solid #6d5a33;margin-top:28px;padding-block:30px}
 .visit .w{display:grid;gap:20px}.visit h2{font-size:28px;font-weight:900;line-height:1.1}.visit h3{font-size:16px}
 /* halaman panjang */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .big{font-size:clamp(26px,5vw,38px);font-weight:900;line-height:1.1;margin-bottom:16px;text-wrap:balance}
 .kat{margin-top:44px;scroll-margin-top:84px}#emas,#booking{scroll-margin-top:64px}
 .au{display:flex;align-items:center;justify-content:center;gap:4%}.sl>.pic.au{width:38%;-webkit-mask:none;mask:none}.sl>.pic.au>*{width:74%;height:auto}.sl>.pic.au>:last-child{display:none}
-.gold{background:var(--yellow);color:#241203;padding-block:40px;margin-top:30px}.gold .two{margin-top:0}.gc{background:#fff4c9;border-radius:22px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:16px;align-items:center}
-.gc h3{font-size:21px}.gc>div{display:grid;gap:10px}.emas{width:100%}.stk{display:grid;grid-template-columns:repeat(5,minmax(0,38px));gap:7px}.stk i{aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid #dcb14a;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:600;color:#73530d}.stk .on{background:#a3188f;border-color:#a3188f;color:#fff}.stk .i{width:55%}
-.tk{list-style:none;margin:0;padding:0;display:grid;gap:5px}.tk li{display:flex;justify-content:space-between;background:#fff;border-radius:10px;padding:7px 12px}.kecil{font-size:14px}
-.book{background:var(--black);color:#fff;padding-block:44px;margin-top:48px}.book .two{margin-top:0;align-items:center}.book .box{color:var(--ink)}.book p{color:#eadcec}.book .err{color:var(--accent)}.dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gold{background:var(--black);border-block:1px solid #6d5a33;color:var(--ink);padding-block:40px;margin-top:30px}.gold .two{margin-top:0}.gc{background:var(--card);border:1px solid #6d5a33;border-radius:22px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:16px;align-items:center}
+.gc h3{font-size:21px;color:var(--yellow)}.big,.visit h2,.sl h2{color:var(--yellow)}.sl{border:1px solid #6d5a33}.gc>div{display:grid;gap:10px}.emas{width:100%}.stk{display:grid;grid-template-columns:repeat(5,minmax(0,38px));gap:7px}.stk i{aspect-ratio:1;border-radius:50%;background:none;border:2px solid #a98545;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:600;color:var(--yellow)}.stk .on{background:var(--yellow);border-color:var(--yellow);color:var(--atas)}.stk .i{width:55%}
+.tk{list-style:none;margin:0;padding:0;display:grid;gap:5px}.tk li{display:flex;justify-content:space-between;background:var(--tint);border-radius:10px;padding:7px 12px}.kecil{font-size:14px}
+.book{background:var(--black);color:#fff;padding-block:44px;margin-top:48px}.book .two{margin-top:0;align-items:center}.book .box{color:var(--ink)}.book p{color:var(--mute)}.book .err{color:var(--accent)}.dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cek{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}.cek li{display:flex;gap:10px}.cek .i{color:var(--yellow)}
-.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gal button{position:relative;padding:0;border-radius:20px;overflow:hidden;aspect-ratio:1}.gal button:first-child{grid-column:1/-1;aspect-ratio:16/9}.gal img{width:100%;height:100%;object-fit:cover;display:block}.gal span{position:absolute;inset:auto 0 0;padding:34px 14px 12px;background:linear-gradient(transparent,#1c0f21e6);color:#fff;font-weight:600;font-size:15px;text-align:left}
-.kisah{background:#00102c;color:#fff;margin-top:48px}.kisah .w{display:grid;gap:18px;padding-block:36px;justify-items:center}.kisah img{width:min(300px,80%);height:auto}.kisah p{max-width:58ch;margin-bottom:12px;color:#dfe4f2}.kisah b{color:var(--yellow)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gal button{position:relative;padding:0;border-radius:20px;overflow:hidden;aspect-ratio:1}.gal button:first-child{grid-column:1/-1;aspect-ratio:16/9}.gal img{width:100%;height:100%;object-fit:cover;display:block}.gal span{position:absolute;inset:auto 0 0;padding:34px 14px 12px;background:linear-gradient(transparent,#071123e6);color:#fff;font-weight:600;font-size:15px;text-align:left}
+.kisah{background:#01132b;color:#fff;margin-top:48px}.kisah .w{display:grid;gap:18px;padding-block:36px;justify-items:center}.kisah img{width:min(300px,80%);height:auto}.kisah p{max-width:58ch;margin-bottom:12px;color:#dfe4f2}.kisah b{color:var(--yellow)}
 .tiga{display:grid;gap:14px}.tiga .i{width:34px;height:34px;color:var(--accent)}.tiga h3{font-size:18px}.tiga .box{gap:8px}.app{display:flex;flex-wrap:wrap;gap:8px}.app span{border-radius:10px;padding:6px 12px;font-weight:700;font-size:14px}
 .faq{display:grid;gap:10px}.faq details{background:var(--card);border-radius:16px;padding:0 18px}.faq summary{cursor:pointer;font-weight:600;padding:15px 0}.faq p{padding-bottom:16px;color:var(--mute);max-width:68ch}
-.visit{margin-top:48px!important}.visit h2{margin-bottom:10px}.gold .two{align-items:stretch}.visit dl{margin:8px 0 0}.visit dl div{display:flex;justify-content:space-between;gap:10px;padding:5px 10px;border-radius:9px;font-size:15px}.visit dd{margin:0;text-align:right}.visit .ini{background:#fff;color:#7a1fa8;font-weight:600}.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.pth{background:#fff}
+.visit{margin-top:48px!important}.visit h2{margin-bottom:10px}.gold .two{align-items:stretch}.visit dl{margin:8px 0 0}.visit dl div{display:flex;justify-content:space-between;gap:10px;padding:5px 10px;border-radius:9px;font-size:15px}.visit dd{margin:0;text-align:right}.visit .ini{background:var(--yellow);color:var(--atas);font-weight:600}.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.pth{background:none;color:var(--yellow);border:1px solid var(--yellow)}
 /* menu */
 .bar{position:sticky;top:64px;background:var(--bg);z-index:4;padding-top:14px}
 .sr{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding-left:14px;color:var(--mute)}
@@ -106,7 +105,7 @@ h1{font-size:28px;font-weight:900;line-height:1.1;margin-top:22px}
 .seg input:checked+span{background:var(--tint);border-color:var(--accent);color:var(--accent)}.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
 .f{display:grid;gap:6px;font-size:14px;font-weight:500}.f input,.f select,.f textarea{width:100%;font-size:16px;font-weight:400;background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:11px 13px;min-height:48px}
 .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.tot b{font-size:26px;color:var(--accent)}
-.go{background:var(--utama);color:#fff;min-height:54px;font-size:16px;width:100%}.err{color:var(--accent);font-size:14px;font-weight:500}
+.go{background:var(--utama);color:var(--atas);min-height:54px;font-size:16px;width:100%}.err{color:var(--accent);font-size:14px;font-weight:500}
 .mini{color:var(--mute);font-size:14px}.ghost{color:var(--accent);font-weight:600;font-size:15px;min-height:44px;padding:0 6px}
 .dl{display:grid;gap:12px}.dl div{display:flex;gap:12px}.dl .i{color:var(--accent)}
 /* helaian */
@@ -115,11 +114,11 @@ dialog::backdrop{background:#0009}.dp{position:relative;height:232px;overflow:hi
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#fff;color:#17110f;display:grid;place-items:center}
 .db{padding:20px;display:grid;gap:16px}.db h2{font-size:23px;line-height:1.2}.db fieldset{border:0;padding:0;margin:0}.db legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .df{display:flex;gap:12px;position:sticky;bottom:0;background:var(--card);padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px))}
-#toast{position:fixed;left:50%;bottom:100px;translate:-50% 0;background:var(--black);color:#fff;border:1px solid #533a5b;border-radius:14px;padding:11px 18px;font-size:15px;font-weight:500;z-index:9;width:max-content;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+#toast{position:fixed;left:50%;bottom:100px;translate:-50% 0;background:var(--black);color:#fff;border:1px solid #6d5a33;border-radius:14px;padding:11px 18px;font-size:15px;font-weight:500;z-index:9;width:max-content;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
 @media(min-width:620px){.sl>.pic.au{width:50%}.sl>.pic.au>*{width:30%}.sl>.pic.au>:last-child{display:block;width:38%}.sl{min-height:290px;padding:36px 40px}.sl h2{font-size:42px}.sl p{font-size:16px;max-width:15em}.list{grid-template-columns:repeat(2,minmax(0,1fr))}.visit .w{grid-template-columns:repeat(2,minmax(0,1fr))}.visit .w>:first-child{grid-column:1/-1}.tiga{grid-template-columns:repeat(3,minmax(0,1fr))}.kisah .w{grid-template-columns:260px minmax(0,1fr);align-items:center}.kisah img{width:100%}.gal{grid-template-columns:repeat(4,minmax(0,1fr))}.gal button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}dialog{margin:auto;border-radius:26px}}
 @media(min-width:900px){body{padding-bottom:0}main{min-height:calc(100vh - 64px)}
 nav{position:fixed;inset:0 auto auto 50%;translate:-50% 0;background:none;border:0;display:flex;gap:6px;height:64px;align-items:center}
-nav a{color:#fff;display:flex;gap:7px;font-size:15px;padding:9px 15px;border-radius:12px}nav a[aria-current]{background:var(--gelap);color:#fff}nav .i{width:20px}nav .n{position:static}
+nav a{color:#fff;display:flex;gap:7px;font-size:15px;padding:9px 15px;border-radius:12px}nav a[aria-current]{background:var(--gelap);color:var(--yellow)}nav .i{width:20px}nav .n{position:static}
 .visit .w{grid-template-columns:1.4fr 1.1fr .8fr;gap:40px}.visit .w>:first-child{grid-column:auto}.kisah .w{grid-template-columns:360px minmax(0,1fr);gap:50px}.gc{grid-template-columns:minmax(0,1fr) 130px;padding:26px}.faq{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.sl{min-height:370px;padding:48px 60px}.sl h2{font-size:52px}
 .cats{justify-content:space-between}.cats button{flex-basis:110px}.cats span{width:76px;height:76px}
 .pop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;overflow:visible}.list{grid-template-columns:repeat(3,minmax(0,1fr))}#v-menu,#v-order,#v-profil{padding-bottom:48px}#toast{bottom:32px}}
@@ -245,7 +244,7 @@ ${cabut?`<div class="gc"><div><h3>Cabutan bertuah</h3><p>Setiap belanja RM100 da
 
 <section class="kisah"><div class="w"><img src="gambar/papan.jpg" alt="Papan tanda Pak Hamzah Cafe" loading="lazy"><div><h2 class="big">Malam‑malam jom makan di Pak Hamzah Cafe</h2><p>Buntu fikir nak makan apa? Jom singgah! Ada Chicken Grill, Asam Pedas, Sushi, Mee Kari Telur Puyuh, Satay, Lempeng dan macam‑macam lagi.</p><p>Jom makan sedap, kumpul sticker dan rebut peluang menang emas!</p><p><b>#pakhamzahcafe #makan2dapatemas #cafewajibsinggah #telokmasmelaka</b></p></div></div></section>
 
-<section class="w kat"><h2 class="big">Tiga cara untuk makan</h2><div class="tiga"><div class="box">${ic('pin')}<h3>Makan di kafe</h3><p>Datang ke Telok Mas, Melaka. Boleh order dari meja melalui laman ini.</p></div><div class="box">${ic('bag')}<h3>Ambil sendiri</h3><p>Pilih menu dan masa ambil, hantar order di WhatsApp, kemudian datang ambil.</p></div><div class="box">${ic('moto')}<h3>Penghantaran</h3><p>Cari Pak Hamzah Cafe dalam aplikasi:</p><div class="app"><span style="background:#087f3b;color:#fff">GrabFood</span><span style="background:#ffe600;color:#17110f">MISI</span><span style="background:#c9115f;color:#fff">foodpanda</span></div></div></div></section>
+<section class="w kat"><h2 class="big">Tiga cara untuk makan</h2><div class="tiga"><div class="box">${ic('pin')}<h3>Makan di kafe</h3><p>Datang ke Telok Mas, Melaka. Boleh order dari meja melalui laman ini.</p></div><div class="box">${ic('bag')}<h3>Ambil sendiri</h3><p>Pilih menu dan masa ambil, hantar order di WhatsApp, kemudian datang ambil.</p></div><div class="box">${ic('moto')}<h3>Penghantaran</h3><p>Cari Pak Hamzah Cafe dalam aplikasi:</p><div class="app"><span style="background:#087f3b;color:#fff">GrabFood</span><span style="background:#ffe600;color:#1b1405">MISI</span><span style="background:#c9115f;color:#fff">foodpanda</span></div></div></div></section>
 
 <section class="w kat"><h2 class="big">Soalan lazim</h2><div class="faq">${[['Hari apa kafe tutup?','Kami tutup setiap Rabu dan Khamis. Hari lain buka '+waktu()+'.'],['Boleh booking untuk ramai orang?','Boleh. Isi borang booking di atas atau WhatsApp kami. Lebih awal lebih baik.'],['Ada tempat parking?','Ada, parking selesa dan mudah.'],['Macam mana nak dapat emas?','Kumpul 10 sticker loyalty card untuk tebus Gold Bar 0.10g.'+(cabut?' Setiap belanja RM100 juga dapat 1 tiket cabutan bertuah Gold Bar 1 gram, sehingga 31 Disember 2026.':'')],['Boleh hantar ke rumah?','Order melalui GrabFood, MISI atau foodpanda.'],['Kenapa ada menu tertulis Tanya harga?','Masukkan sahaja dalam order. Kami beritahu harga di WhatsApp sebelum anda sahkan.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
 
