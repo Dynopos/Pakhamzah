@@ -25,4 +25,4 @@ Buka `index.html` dan cari **UBAH DI SINI SAHAJA**.
 Harga dan gambar diambil daripada PDF MENU PHC (Ogos 2026). Kod kategori untuk `cuti`: grill, asam, ckt, sushi, jepun, satay, bakso, roti, cemilan, manis, minum, chiller.
 
 ## Belum ada harga
-Teppanyaki Udang dan Mee Kari Telur Puyuh (`h:null`).
+Teppanyaki Udang (`h:null`).
