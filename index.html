@@ -111,6 +111,7 @@ h1{font-size:28px;font-weight:900;line-height:1.1;margin-top:22px}
 .go:disabled{background:var(--tint);color:var(--mute);cursor:default}.mini{color:var(--mute);font-size:14px}.ghost{color:var(--accent);font-weight:600;font-size:15px;min-height:44px;padding:0 6px}
 .dl{display:grid;gap:12px}.dl div{display:flex;gap:12px}.dl .i{color:var(--accent)}
 .pic.bul{border-radius:50%!important;overflow:hidden;background:#fff}.bul img{scale:1.12}
+.pic>.tf{display:grid!important;place-items:center;background:var(--tint);color:var(--accent)}.tf .i{width:34%;max-width:56px;height:auto}.mn .tf{height:100%}
 /* helaian */
 dialog{border:0;padding:0;margin:auto auto 0;width:min(520px,100%);max-width:100%;max-height:92dvh;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:26px 26px 0 0}
 dialog::backdrop{background:#0009}.dp{position:relative;height:232px;overflow:hidden;display:grid;place-items:center}.dp>.pic{width:100%}.dp>.pic>*{width:100%;height:232px;object-fit:cover}
@@ -151,27 +152,32 @@ const KAFE={
   cabutanTamat:'2026-12-31', // cabutan bertuah hilang sendiri selepas tarikh ini
   cuti:[]                 // contoh ['grill'] bila grill cuti, atau ['semua'] bila kafe tutup
 };
-const KATEGORI=[['grill','Kimi Chicken Grill','fork'],['asam','Asam Pedas','bowl'],['ckt','Char Kue Tiaw','fire'],['sushi','Sushi PHC','sushi'],['jepun','Nasi Jepun','bowl'],['satay','Satay','satay'],['bakso','Bakso & Mee','cup'],['roti','Roti & Lempeng','bread'],['cemilan','Cemilan','leaf'],['manis','Pencuci Mulut','cake'],['minum','Minuman','glass'],['chiller','Chiller','bag']];
+const KATEGORI=[['grill','Kimi Chicken Grill','fork'],['asam','Asam Pedas','bowl'],['ckt','Kue Tiaw & Mee Goreng','fire'],['sushi','Sushi PHC','sushi'],['jepun','Makanan Jepun','bowl'],['satay','Satay & Cucuk-Cucuk','satay'],['bakso','Bakso, Mee & Bubur','cup'],['roti','Roti & Lempeng','bread'],['cemilan','Cemilan','leaf'],['manis','Pencuci Mulut','cake'],['minum','Minuman','glass'],['chiller','Chiller','bag']];
 // h = harga, p = susunan dalam menu popular, mini = kad kecil, q = kuantiti permulaan
+// foto boleh dibuang: ikon kategori dipaparkan sementara menunggu gambar
 // h:null bermaksud harga belum diisi, pelanggan nampak "Tanya harga"
 const MENU=[
  {id:'grill',k:'grill',n:'Chicken Grill',h:12.9,d:'Ayam grill, fries, salad, coleslaw dan sos black pepper.',p:1,foto:'gambar/grill.jpg'},
- {id:'double-grill',k:'grill',n:'Double Chicken Grill',h:22.9,d:'2 ketul ayam grill, fries, salad, coleslaw dan sos black pepper.',foto:'gambar/double-grill.jpg'},
- {id:'grill-meatball',k:'grill',n:'Chicken Meatball',h:19.9,d:'Ayam grill dan meatball, dengan fries dan coleslaw.',foto:'gambar/grill-meatball.jpg'},
- {id:'meatball',k:'grill',n:'Meatball',h:8.9,d:'Meatball dengan kentang putar, coleslaw dan sos.',foto:'gambar/meatball.jpg'},
- {id:'kids-burger',k:'grill',n:'Kids Burger',h:7.9,d:'Burger saiz kiddos dengan ayam grill dan sos pedas manis.',t:'Baru',foto:'gambar/kids-burger.jpg'},
+ {id:'double-grill',k:'grill',n:'Double Chicken Grill',h:23.9,d:'2 ketul ayam grill, fries, salad, coleslaw dan sos black pepper.',foto:'gambar/double-grill.jpg'},
+ {id:'grill-meatball',k:'grill',n:'Chicken Meatball',h:20.9,d:'Ayam grill dan meatball, dengan fries dan coleslaw.',foto:'gambar/grill-meatball.jpg'},
+ {id:'meatball',k:'grill',n:'Meatball',h:9.9,d:'Meatball dengan kentang putar, coleslaw dan sos.',foto:'gambar/meatball.jpg'},
  {id:'kids-combo',k:'grill',n:'Set Kids Combo',h:10,d:'Fries, sausage dan nugget.',foto:'gambar/kids-combo.jpg'},
  {id:'fries',k:'grill',n:'Fries',h:5,d:'Kentang goreng rangup.',foto:'gambar/fries.jpg'},
- {id:'asam-kembung',k:'asam',n:'Set Asam Pedas Kembung',h:8,d:'Ikan kembung dalam kuah asam pedas.',foto:'gambar/asam-kembung.jpg'},
- {id:'asam-pari',k:'asam',n:'Set Asam Pedas Pari',h:10,d:'Ikan pari, kuah pekat dan padu.',foto:'gambar/asam-pari.jpg'},
- {id:'asam-tetel',k:'asam',n:'Set Asam Pedas Tetel',h:10,d:'Tetel lembut dalam kuah pekat.',foto:'gambar/asam-tetel.jpg'},
- {id:'asam-tenggiri',k:'asam',n:'Set Asam Pedas Tenggiri',h:12,d:'Ikan tenggiri dalam kuah asam pedas.',foto:'gambar/asam-tenggiri.jpg'},
- {id:'asam-siakap',k:'asam',n:'Set Asam Pedas Siakap',h:15,d:'Isi siakap segar dengan kuah kaw.',p:2,foto:'gambar/asam-siakap.jpg'},
- {id:'ckt-special',k:'ckt',n:'Char Kue Tiaw Special',h:11,d:'Udang, kerang dan telur mata sekali.',t:'Wajib cuba',p:6,foto:'gambar/ckt-special.jpg'},
- {id:'ckt-biasa',k:'ckt',n:'Char Kue Tiaw Biasa',h:7,d:'Kue tiaw goreng panas-panas.',foto:'gambar/ckt-biasa.jpg'},
- {id:'ckt-kerang',k:'ckt',n:'Char Kue Tiaw Kerang',h:8,d:'Dengan kerang.',foto:'gambar/ckt-kerang.jpg'},
- {id:'ckt-udang',k:'ckt',n:'Char Kue Tiaw Udang',h:10,d:'Dengan udang segar.',foto:'gambar/ckt-udang.jpg'},
- {id:'sushi',k:'sushi',n:'Sushi Pilih 4 Perisa',h:10,d:'Pilih mana-mana 4 perisa daripada sushi RM3 dan RM5.',p:3,foto:'gambar/sushi.jpg',o:[{n:'Perisa',tepat:4,o:[['Tori Karaage (G)',0],['Egg Mayo (G)',0],['Tuna Mayo (G)',0],['Edamame',0],['Inari',0],['Chic Maki',0],['Crabstik Maki',0],['Kappa Maki',0],['Kani Mayo (G)',0],['Tamago (M)',0],['Tamago Nigiri',0],['Takoyaki (3 pcs)',0],['Scallop Fried',0],['Chuka Kurage (G)',0],['Chuka Wakame (G)',0],['BBQ Beef (G)',0],['Golden Egg',0],['Inari (3 pcs)',0],['Egg Mayo Inari',0],['Inari + Tuna Mayo',0],['Chic Cheese Maki',0],['Golden Crispy Chic',0],['Ebi Ten',0],['Golden Crispy Ebi',0],['Golden Crispy Fish',0],['Unagi (2 pcs)',0],['Chuka Idako (G)',0],['Salmon Nigiri',0]]}]},
+ {id:'asam-kembung',k:'asam',n:'Asam Pedas Kembung',h:10,d:'Ikan kembung dalam kuah asam pedas.',foto:'gambar/asam-kembung.jpg',o:[{n:'Tambahan',multi:1,o:[['Nasi putih',2],['Telur dadar',1.5]]}]},
+ {id:'asam-pari',k:'asam',n:'Asam Pedas Pari',h:12,d:'Ikan pari, kuah pekat dan padu.',foto:'gambar/asam-pari.jpg',o:[{n:'Tambahan',multi:1,o:[['Nasi putih',2],['Telur dadar',1.5]]}]},
+ {id:'asam-tetel',k:'asam',n:'Asam Pedas Tetel',h:12,d:'Tetel lembut dalam kuah pekat.',foto:'gambar/asam-tetel.jpg',o:[{n:'Tambahan',multi:1,o:[['Nasi putih',2],['Telur dadar',1.5]]}]},
+ {id:'asam-tenggiri',k:'asam',n:'Asam Pedas Tenggiri',h:13,d:'Ikan tenggiri dalam kuah asam pedas.',foto:'gambar/asam-tenggiri.jpg',o:[{n:'Tambahan',multi:1,o:[['Nasi putih',2],['Telur dadar',1.5]]}]},
+ {id:'asam-siakap',k:'asam',n:'Asam Pedas Siakap',h:15,d:'Isi siakap segar dengan kuah kaw.',p:2,foto:'gambar/asam-siakap.jpg',o:[{n:'Tambahan',multi:1,o:[['Nasi putih',2],['Telur dadar',1.5]]}]},
+ {id:'nasi-putih',k:'asam',n:'Nasi Putih',h:2,d:'Teman makan asam pedas.'},
+ {id:'telur-dadar',k:'asam',n:'Telur Dadar',h:1.5,d:'Tambahan lauk.'},
+ {id:'ckt-special',k:'ckt',n:'Char Kue Tiaw Special',h:12.9,d:'Udang, kerang dan telur mata sekali.',t:'Wajib cuba',p:6,foto:'gambar/ckt-special.jpg',o:[{n:'Tambahan',multi:1,o:[['Udang',2],['Kerang',2],['Telur dadar',1.5]]}]},
+ {id:'ckt-biasa',k:'ckt',n:'Char Kue Tiaw Biasa',h:8,d:'Kue tiaw goreng panas-panas.',foto:'gambar/ckt-biasa.jpg',o:[{n:'Tambahan',multi:1,o:[['Udang',2],['Kerang',2],['Telur dadar',1.5]]}]},
+ {id:'ckt-kerang',k:'ckt',n:'Char Kue Tiaw Kerang',h:9,d:'Dengan kerang.',foto:'gambar/ckt-kerang.jpg',o:[{n:'Tambahan',multi:1,o:[['Udang',2],['Kerang',2],['Telur dadar',1.5]]}]},
+ {id:'ckt-udang',k:'ckt',n:'Char Kue Tiaw Udang',h:11,d:'Dengan udang segar.',foto:'gambar/ckt-udang.jpg',o:[{n:'Tambahan',multi:1,o:[['Udang',2],['Kerang',2],['Telur dadar',1.5]]}]},
+ {id:'mee-goreng',k:'ckt',n:'Mee Goreng',h:10,d:'Mee goreng panas-panas.',o:[{n:'Tambahan',multi:1,o:[['Udang',2],['Kerang',2],['Telur dadar',1.5]]}]},
+ {id:'kt-goreng',k:'ckt',n:'Kuey Tiaw Goreng',h:10,d:'Kuey tiaw goreng panas-panas.',o:[{n:'Tambahan',multi:1,o:[['Udang',2],['Kerang',2],['Telur dadar',1.5]]}]},
+ {id:'kt-kerang',k:'ckt',n:'Kuey Tiaw Kerang',h:11,d:'Kuey tiaw dengan kerang.',o:[{n:'Tambahan',multi:1,o:[['Udang',2],['Kerang',2],['Telur dadar',1.5]]}]},
+ {id:'sushi',k:'sushi',n:'Sushi Pilih 4 Perisa',h:10,d:'Pilih mana-mana 4 perisa daripada sushi RM3 dan RM5.',p:3,foto:'gambar/sushi.jpg',o:[{n:'Perisa',tepat:4,o:[['Tori Karaage (G)',0],['Egg Mayo (G)',0],['Tuna Mayo (G)',0],['Edamame',0],['Inari',0],['Chic Maki',0],['Crabstik Maki',0],['Kani Mayo (G)',0],['Tamago (M)',0],['Tamago Nigiri',0],['Scallop Fried',0],['Chuka Kurage (G)',0],['BBQ Beef (G)',0],['Golden Egg',0],['Inari (3 pcs)',0],['Egg Mayo Inari',0],['Inari + Tuna Mayo',0],['Chic Cheese Maki',0],['Golden Crispy Chic',0],['Ebi Ten',0],['Golden Crispy Ebi',0],['Golden Crispy Fish',0],['Salmon Nigiri',0]]}]},
  {id:'golden-egg',k:'sushi',n:'Golden Egg PHC',h:5,d:'Rangup di luar, topping creamy di atas.',t:'Padu',p:7,foto:'gambar/golden-egg.jpg'},
  {id:'golden6',k:'sushi',n:'Golden Egg 6\'s',h:10,foto:'gambar/golden6.jpg',mini:1},
  {id:'ebi-cheese',k:'sushi',n:'Ebi Cheese Maki',h:10,foto:'gambar/ebi-cheese.jpg',mini:1},
@@ -184,8 +190,6 @@ const MENU=[
  {id:'ebi-ten',k:'sushi',n:'Ebi Ten',h:5,foto:'gambar/ebi-ten.jpg',mini:1},
  {id:'gc-ebi',k:'sushi',n:'Golden Crispy Ebi',h:5,foto:'gambar/gc-ebi.jpg',mini:1},
  {id:'gc-fish',k:'sushi',n:'Golden Crispy Fish',h:5,foto:'gambar/gc-fish.jpg',mini:1},
- {id:'unagi',k:'sushi',n:'Unagi (2 pcs)',h:5,foto:'gambar/unagi.jpg',mini:1},
- {id:'idako',k:'sushi',n:'Chuka Idako (G)',h:5,foto:'gambar/idako.jpg',mini:1},
  {id:'salmon',k:'sushi',n:'Salmon Nigiri',h:5,foto:'gambar/salmon.jpg',mini:1},
  {id:'tori',k:'sushi',n:'Tori Karaage (G)',h:3,foto:'gambar/tori.jpg',mini:1},
  {id:'egg-mayo',k:'sushi',n:'Egg Mayo (G)',h:3,foto:'gambar/egg-mayo.jpg',mini:1},
@@ -194,42 +198,57 @@ const MENU=[
  {id:'inari',k:'sushi',n:'Inari',h:3,foto:'gambar/inari.jpg',mini:1},
  {id:'chic-maki',k:'sushi',n:'Chic Maki',h:3,foto:'gambar/chic-maki.jpg',mini:1},
  {id:'crabstik',k:'sushi',n:'Crabstik Maki',h:3,foto:'gambar/crabstik.jpg',mini:1},
- {id:'kappa',k:'sushi',n:'Kappa Maki',h:3,foto:'gambar/kappa.jpg',mini:1},
  {id:'kani',k:'sushi',n:'Kani Mayo (G)',h:3,foto:'gambar/kani.jpg',mini:1},
  {id:'tamago-m',k:'sushi',n:'Tamago (M)',h:3,foto:'gambar/tamago-m.jpg',mini:1},
  {id:'tamago-n',k:'sushi',n:'Tamago Nigiri',h:3,foto:'gambar/tamago-n.jpg',mini:1},
- {id:'takoyaki',k:'sushi',n:'Takoyaki (3 pcs)',h:3,foto:'gambar/takoyaki.jpg',mini:1},
  {id:'scallop',k:'sushi',n:'Scallop Fried',h:3,foto:'gambar/scallop.jpg',mini:1},
  {id:'kurage',k:'sushi',n:'Chuka Kurage (G)',h:3,foto:'gambar/kurage.jpg',mini:1},
- {id:'wakame',k:'sushi',n:'Chuka Wakame (G)',h:3,foto:'gambar/wakame.jpg',mini:1},
  {id:'bbq-beef',k:'sushi',n:'BBQ Beef (G)',h:3,foto:'gambar/bbq-beef.jpg',mini:1},
- {id:'nasi-jepun',k:'jepun',n:'Nasi Jepun',h:10,d:'Pilih ayam, ikan, udang, sotong atau ketam.',foto:'gambar/nasi-jepun.jpg',o:[{n:'Lauk',o:[['Ayam',0],['Ikan',0],['Udang',0],['Sotong',0],['Ketam',0]]}]},
+ {id:'nasi-jepun',k:'jepun',n:'Nasi Jepun',h:14.9,d:'Pilih ayam, udang atau ikan.',foto:'gambar/nasi-jepun.jpg',o:[{n:'Lauk',o:[['Ayam',0],['Udang',0],['Ikan',0]]}]},
  {id:'katsu-don',k:'jepun',n:'Chic Katsu Don',h:10,d:'Ayam katsu rangup atas nasi.',foto:'gambar/katsu-don.jpg'},
  {id:'beef-don',k:'jepun',n:'BBQ Beef Don',h:10,d:'Daging BBQ atas nasi.',foto:'gambar/beef-don.jpg'},
  {id:'oyako-don',k:'jepun',n:'Oyako Don',h:10,d:'Ayam dan telur atas nasi.',foto:'gambar/oyako-don.jpg'},
  {id:'miso',k:'jepun',n:'Sup Miso',h:4,d:'Tambahan untuk nasi Jepun, semangkuk.',foto:'gambar/miso.jpg'},
- {id:'teppanyaki',k:'jepun',n:'Teppanyaki Udang',h:null,d:'Udang teppanyaki dengan taugeh dan sos.',foto:'gambar/teppanyaki.jpg'},
+ {id:'tep-ayam',k:'jepun',n:'Teppanyaki Ayam',h:12.9,d:'Ayam dimasak gaya teppanyaki.'},
+ {id:'tep-shitake',k:'jepun',n:'Teppanyaki Shitake',h:10.9,d:'Cendawan shitake dimasak gaya teppanyaki.'},
+ {id:'tep-daging',k:'jepun',n:'Teppanyaki Daging',h:14.9,d:'Daging dimasak gaya teppanyaki.'},
+ {id:'tep-salmon',k:'jepun',n:'Teppanyaki Salmon',h:14.9,d:'Salmon dimasak gaya teppanyaki.'},
+ {id:'nasi-garlic',k:'jepun',n:'Nasi Goreng Garlic',h:6.9,d:'Nasi goreng dengan bawang putih.'},
+ {id:'handroll',k:'jepun',n:'Handroll',h:4.9,d:'Pilih crabstick, tori karaage, tamago atau salmon.',o:[{n:'Perisa',o:[['Crabstick',0],['Tori Karaage',0],['Tamago',0],['Salmon',0]]}]},
  {id:'satay-ayam',k:'satay',n:'Satay Ayam',h:1.5,d:'Harga secucuk.',p:4,foto:'gambar/satay.jpg',q:10},
  {id:'satay-daging',k:'satay',n:'Satay Daging',h:1.6,d:'Harga secucuk.',foto:'gambar/satay-daging.jpg',q:10},
  {id:'nasi-impit',k:'satay',n:'Nasi Impit',h:1,d:'Teman makan satay.',foto:'gambar/nasi-impit.jpg'},
- {id:'bakso-single',k:'bakso',n:'Bakso Single',h:5,d:'Bakso dan bihun dalam sup panas.',foto:'gambar/bakso.jpg'},
- {id:'bakso-double',k:'bakso',n:'Bakso Double',h:10,d:'Saiz double untuk yang betul-betul lapar.',foto:'gambar/bakso.jpg'},
- {id:'bakso-impit',k:'bakso',n:'Bakso Nasi Impit',h:5,d:'Single, dengan nasi impit.',foto:'gambar/bakso-lukis.jpg'},
+ {id:'otak',k:'satay',n:'Otak-Otak (7 pcs)',h:10,d:'Dibakar panas-panas dalam daun.',foto:'gambar/otak.jpg'},
+ {id:'pepes',k:'satay',n:'Pepes Ayam (4 pcs)',h:7},
+ {id:'bakso-single',k:'bakso',n:'Bakso Single',h:8.9,d:'Bakso dan bihun dalam sup panas.',foto:'gambar/bakso.jpg'},
+ {id:'bakso-double',k:'bakso',n:'Bakso Double',h:14.9,d:'Saiz double untuk yang betul-betul lapar.',foto:'gambar/bakso.jpg'},
+ {id:'bakso-impit',k:'bakso',n:'Bakso Nasi Impit',h:8.9,d:'Single, dengan nasi impit.',foto:'gambar/bakso-lukis.jpg'},
+ {id:'bakso-impit2',k:'bakso',n:'Bakso Double Nasi Impit',h:14.9,d:'Double, dengan nasi impit.',foto:'gambar/bakso-lukis.jpg'},
+ {id:'bakso-mee',k:'bakso',n:'Bakso Mee Single',h:8.9,d:'Single, dengan mee.',foto:'gambar/bakso-lukis.jpg'},
+ {id:'bakso-mee2',k:'bakso',n:'Bakso Double Mee',h:14.9,d:'Double, dengan mee.',foto:'gambar/bakso-lukis.jpg'},
  {id:'bakso-chic',k:'bakso',n:'Bakso Chic Ball',h:5,d:'Single, dengan bebola ayam.',foto:'gambar/bakso-lukis.jpg'},
- {id:'mee-kari',k:'bakso',n:'Mee Kari Telur Puyuh',h:6.9,d:'Mee berkuah kari dengan telur puyuh.',p:8,foto:'gambar/mee-kari.jpg'},
+ {id:'mee-kari',k:'bakso',n:'Mee Kari',h:8.9,d:'Mee berkuah kari dengan telur puyuh.',p:8,foto:'gambar/mee-kari.jpg'},
+ {id:'bubur',k:'bakso',n:'Bubur Berlauk',h:8.9,d:'Telur masin, kangkung goreng dan sambal tumis berlauk.',foto:'gambar/bubur.jpg',o:[{n:'Tambahan',multi:1,o:[['Tambah lauk',4]]}]},
+ {id:'dumpling-ayam',k:'bakso',n:'Dumpling Ayam',h:10,d:'Dumpling berinti ayam.',foto:'gambar/dumpling.jpg'},
+ {id:'dumpling-udang',k:'bakso',n:'Dumpling Udang',h:10,d:'Dumpling berinti udang.',foto:'gambar/dumpling.jpg'},
+ {id:'dumpling-sup',k:'bakso',n:'Dumpling Sup',h:8.9,d:'Dumpling dalam sup panas.'},
+ {id:'bakso-dumpling',k:'bakso',n:'Bakso Dumpling Ayam',h:9.9,d:'Bakso dan dumpling ayam.'},
+ {id:'sup',k:'bakso',n:'Sup Sahaja',h:3,d:'Semangkuk sup panas.'},
  {id:'lempeng-kelapa',k:'roti',n:'Lempeng Kelapa',h:3.5,d:'Dengan sambal tumis.',p:5,foto:'gambar/lempeng-kelapa.jpg'},
  {id:'lempeng',k:'roti',n:'Lempeng Biasa',h:2.5,d:'Lempeng nipis panas-panas.',foto:'gambar/lempeng.jpg'},
  {id:'tosai',k:'roti',n:'Tosai Biasa',h:2.5,d:'Tosai dengan kuah pencicah.',foto:'gambar/tosai.jpg'},
  {id:'tosai-telur',k:'roti',n:'Tosai Telur',h:3.5,d:'Tosai berisi telur.',foto:'gambar/tosai-telur.jpg'},
  {id:'roti-puri',k:'roti',n:'Set Roti Puri',h:10,d:'Roti puri dengan kari ayam dan sambal sardin.',foto:'gambar/roti-puri.jpg'},
- {id:'bubur',k:'roti',n:'Bubur Berlauk',h:8,d:'Telur masin, kangkung goreng dan sambal tumis berlauk.',foto:'gambar/bubur.jpg',o:[{n:'Tambahan',multi:1,o:[['Tambah lauk',4]]}]},
- {id:'shishamo',k:'cemilan',n:'Shishamo Crispy',h:7,d:'Ikan shishamo bersalut tepung rangup.',foto:'gambar/shishamo.jpg'},
+ {id:'canai-kosong',k:'roti',n:'Roti Canai Kosong',h:1.5,d:'Roti canai panas-panas.'},
+ {id:'canai-telur',k:'roti',n:'Roti Canai Telur',h:2.5,d:'Roti canai dengan telur.'},
+ {id:'canai-tampal',k:'roti',n:'Roti Canai Tampal',h:2.5,d:'Roti canai dengan telur di atas.'},
+ {id:'roti-planta',k:'roti',n:'Roti Planta',h:2,d:'Roti canai dengan planta.'},
+ {id:'roti-sardin',k:'roti',n:'Roti Sardin',h:4.5,d:'Roti canai berinti sardin.'},
+ {id:'lekor',k:'cemilan',n:'Keropok Lekor',h:7,d:'Keropok lekor asli Terengganu. Pilih biasa atau cheese.',foto:'gambar/lekor.jpg',o:[{n:'Jenis',o:[['Biasa',0],['Cheese',0]]}]},
+ {id:'lekor-pek',k:'cemilan',n:'Keropok Lekor Sepek',h:11,d:'Untuk bawa balik.',foto:'gambar/lekor.jpg',o:[{n:'Jenis',o:[['Asli',0],['Cheese',1]]},{n:'Tambahan',multi:1,o:[['Sos pencicah',5]]}]},
  {id:'enoki',k:'cemilan',n:'Enoki Crispy',h:7,d:'Rangup di luar, lembut di dalam. Cicah sos.',foto:'gambar/enoki.jpg'},
  {id:'cendawan',k:'cemilan',n:'Cendawan Crispy',h:7,d:'Rangup di luar, lembut di dalam.',foto:'gambar/cendawan.jpg'},
- {id:'dumpling',k:'cemilan',n:'Dumpling (4 pcs)',h:7,d:'Disajikan dengan chili oil.',foto:'gambar/dumpling.jpg',o:[{n:'Inti',o:[['Ayam',0],['Udang',0]]}]},
- {id:'otak',k:'cemilan',n:'Otak-Otak (7 pcs)',h:10,d:'Dibakar panas-panas dalam daun.',foto:'gambar/otak.jpg'},
- {id:'lekor',k:'cemilan',n:'Set Keropok Lekor',h:5,d:'Keropok lekor asli Terengganu. Harga satu set.',foto:'gambar/lekor.jpg'},
- {id:'lekor-pek',k:'cemilan',n:'Keropok Lekor Sepek',h:11,d:'Untuk bawa balik.',foto:'gambar/lekor.jpg',o:[{n:'Jenis',o:[['Asli',0],['Cheese',1]]},{n:'Tambahan',multi:1,o:[['Sos pencicah',5]]}]},
+ {id:'shishamo',k:'cemilan',n:'Shishamo Crispy',h:7,d:'Ikan shishamo bersalut tepung rangup.',foto:'gambar/shishamo.jpg'},
  {id:'maruku',k:'cemilan',n:'Maruku Cendawan',h:15,d:'Homemade, harga sepek.',foto:'gambar/maruku.jpg'},
  {id:'cendol',k:'manis',n:'Cendol Pak Hamzah',h:4.5,d:'Manis, lemak dan sejuk.',t:'Baru',foto:'gambar/cendol.jpg',o:[{n:'Tambahan',o:[['Biasa',0],['Tambah kacang/jagung',1]]}]},
  {id:'abc',k:'manis',n:'ABC',h:4.5,d:'Ais batu campur.',foto:'gambar/abc.jpg'},
@@ -243,7 +262,7 @@ const MENU=[
  {id:'bandung',k:'minum',n:'Sirap Bandung',h:3,foto:'gambar/bandung.jpg',mini:1},
  {id:'cincau',k:'minum',n:'Cincau',h:3,foto:'gambar/cincau.jpg',mini:1},
  {id:'limau',k:'minum',n:'Limau / Lemon O',h:3,foto:'gambar/limau.jpg',mini:1,o:[{n:'Pilihan',o:[['Limau',0],['Lemon',0]]}]},
- {id:'extrajoss',k:'minum',n:'ExtraJoss',h:3,foto:'gambar/extrajoss.jpg',mini:1,o:[{n:'Perisa',o:[['Mangga',0],['Anggur',0],['Oren',0]]}]},
+ {id:'extrajoss',k:'minum',n:'ExtraJoss',h:3,foto:'gambar/extrajoss.jpg',mini:1,o:[{n:'Perisa',o:[['Mangga',0],['Anggur',0]]}]},
  {id:'bc-yakult',k:'minum',n:'Blackcurrant Yakult',h:6,foto:'gambar/bc-yakult.jpg',mini:1},
  {id:'bc-lemon',k:'minum',n:'Blackcurrant Lemon',h:6,foto:'gambar/bc-lemon.jpg',mini:1},
  {id:'or-yakult',k:'minum',n:'Orange Yakult',h:6,foto:'gambar/or-yakult.jpg',mini:1},
@@ -252,31 +271,38 @@ const MENU=[
  {id:'ginger',k:'minum',n:'Ginger Soda',h:9,foto:'gambar/ginger.jpg',mini:1},
  {id:'cola',k:'minum',n:'Cola Float',h:9,foto:'gambar/cola.jpg',mini:1},
  {id:'choc',k:'minum',n:'Ice Choc Blended',h:9,foto:'gambar/choc.jpg',mini:1},
- {id:'aloe-vera',k:'chiller',n:'Aloe Vera Berperisa',h:5,foto:'gambar/aloe-vera.jpg',mini:1},
- {id:'aloe-ori',k:'chiller',n:'Aloe Vera Ori',h:4.5,foto:'gambar/aloe-ori.jpg',mini:1},
+ {id:'barli',k:'minum',n:'Barli',h:3,mini:1},
+ {id:'jus-oren',k:'minum',n:'Jus Oren',h:6,mini:1},
+ {id:'jus-lobak',k:'minum',n:'Jus Lobak Merah',h:6,mini:1},
+ {id:'jus-epal',k:'minum',n:'Jus Epal',h:6,mini:1},
+ {id:'jus-durian-belanda',k:'minum',n:'Jus Durian Belanda',h:6,mini:1},
+ {id:'jus-markisa',k:'minum',n:'Jus Markisa',h:9,mini:1},
+ {id:'aloe-vera',k:'chiller',n:'Aloe Vera Berperisa',h:7,foto:'gambar/aloe-vera.jpg',mini:1},
+ {id:'aloe-ori',k:'chiller',n:'Aloe Vera',h:6,foto:'gambar/aloe-ori.jpg',mini:1},
  {id:'air-kotak',k:'chiller',n:'Air Kotak',h:1.5,foto:'gambar/air-kotak.jpg',mini:1},
  {id:'air-tin',k:'chiller',n:'Air Tin',h:2.5,foto:'gambar/air-tin.jpg',mini:1},
- {id:'mineral-k',k:'chiller',n:'Air Mineral (K)',h:3.5,foto:'gambar/mineral-k.jpg',mini:1},
- {id:'mineral-b',k:'chiller',n:'Air Mineral (B)',h:6,foto:'gambar/mineral-b.jpg',mini:1},
  {id:'buah',k:'chiller',n:'Buah Potong',h:1.5,foto:'gambar/buah.jpg',mini:1},
  {id:'tapai-ubi',k:'chiller',n:'Tapai Ubi',h:5,foto:'gambar/tapai-ubi.jpg',mini:1},
- {id:'tapai-pulut',k:'chiller',n:'Tapai Pulut',h:8,foto:'gambar/tapai-pulut.jpg',mini:1}
+ {id:'tapai-pulut',k:'chiller',n:'Tapai Pulut',h:8,foto:'gambar/tapai-pulut.jpg',mini:1},
+ {id:'wirafresh',k:'chiller',n:'WiraFresh 325ml',h:1.9,mini:1},
+ {id:'mineral',k:'chiller',n:'Mineral Water',h:1.5,mini:1}
 ];
-const PROMO=[['Makan dapat emas','Kumpul 10 sticker, tebus Gold Bar 0.10g.','emas'],['Sushi Dalam Kampung','Mantap juga! Dari RM3 sahaja.','k-sushi','gambar/sushi-lebar.jpg'],['Set Asam Pedas','Pedas, masam, padu. Dari RM8.','k-asam','gambar/asam-siakap.jpg'],['Chicken Grill','Set jimat KCG, RM12.90.','grill'],['Satay Ayam & Daging','Dari RM1.50 secucuk.','k-satay','gambar/satay.jpg']];
+const PROMO=[['Makan dapat emas','Kumpul 10 sticker, tebus Gold Bar 0.10g.','emas'],['Sushi Dalam Kampung','Mantap juga! Dari RM3 sahaja.','k-sushi','gambar/sushi-lebar.jpg'],['Asam Pedas','Pedas, masam, padu. Dari RM10.','k-asam','gambar/asam-siakap.jpg'],['Chicken Grill','Set jimat KCG, RM12.90.','grill'],['Satay Ayam & Daging','Dari RM1.50 secucuk.','k-satay','gambar/satay.jpg']];
 /* ============================================= */
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rm=n=>'RM'+n.toFixed(2);
 const IC={sushi:'<ellipse cx="12" cy="8" rx="8" ry="4"/><path d="M4 8v8c0 2.200 3.600 4 8 4s8-1.800 8-4V8"/><circle cx="12" cy="8" r="1.200"/>',satay:'<path d="M4 20L20 4"/><path d="M8 11l5 5M11 8l5 5M14 5l5 5" stroke-width="4"/>',star:'<path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',menu:'<path d="M6 3v6a2.500 2.500 0 0 0 5 0V3M8.500 3v18M17 21v-7h-2.500c0-6 1-10 2.500-11z"/>',order:'<path d="M5 3h14v18l-3.500-2-3.500 2-3.500-2L5 21zM9 8h6M9 12h6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',bag:'<path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M5 12h14M13 6l6 6-6 6"/>',find:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>',fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2-5 0 2 1 3 2 3 1-3 0-6 2-9z"/>',leaf:'<path d="M5 19C5 9 11 4 20 4c0 10-5 15-13 15zM4 21c2-6 6-10 11-12"/>',cup:'<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M8 6V3M12 6V3"/>',glass:'<path d="M6 8h12l-1.500 13h-9zM5 8h14M12 8l2-6h3M7 13h10"/>',bowl:'<path d="M3 12h18a9 9 0 0 1-6 8H9a9 9 0 0 1-6-8zM6 12a6 6 0 0 1 12 0"/>',fork:'<path d="M6 3v6a2.500 2.500 0 0 0 5 0V3M8.500 3v18M17 21v-7h-2.500c0-6 1-10 2.500-11z"/>',bread:'<path d="M6 11a4 4 0 0 1 1-7h10a4 4 0 0 1 1 7v9H6zM10 9v6M14 9v6"/>',cake:'<path d="M3 12L15 5a6 6 0 0 1 6 7zM3 12v8h18v-8M3 16h18"/>',pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',ok:'<path d="M4 13l5 5L20 6"/>',moto:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l2-8h-3M3 12h7l2 5M3 7h6v5"/>',jam:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 
-const pic=(m,f)=>`<div class="pic ${m.mini?'bul':''}"><img src="${esc(f||m.foto)}" alt="${esc(m.n)}" ${f?'':'loading="lazy"'}></div>`,pop=()=>MENU.filter(m=>m.p).sort((a,b)=>a.p-b.p);
+const pic=(m,f)=>`<div class="pic ${m.mini?'bul':''}">${f||m.foto?`<img src="${esc(f||m.foto)}" alt="${esc(m.n)}" ${f?'':'loading="lazy"'}>`:`<span class="tf">${ic(KATEGORI.find(c=>c[0]===m.k)[2])}</span>`}</div>`,pop=()=>MENU.filter(m=>m.p).sort((a,b)=>a.p-b.p);
 const cuti=m=>KAFE.cuti.includes('semua')||KAFE.cuti.includes(m.k),harga=m=>cuti(m)?'<b class="ask">Cuti hari ini</b>':m.h==null?'<b class="ask">Tanya harga</b>':`<b>${rm(m.h)}</b>`;
 const butang=m=>cuti(m)?'':`<button class="add" data-add="${m.id}" aria-label="Tambah ${esc(m.n)}">${ic('plus')}</button>`;
 
 /* keadaan */
 const KEY='kafe-app-v1',by=id=>MENU.find(m=>m.id===id);
 let S={cart:[],nama:'',tel:'',cara:'Ambil sendiri',masa:'',meja:'',nota:'',lepas:[]},tab='semua';
-const load=d=>{if(!d||typeof d!=='object')return;S={...S,...d};S.cart=(S.cart||[]).filter(l=>by(l.id)&&!cuti(by(l.id)));S.lepas=S.lepas||[]};
+const sah=l=>by(l.id)&&!cuti(by(l.id))&&l.o.every(o=>(by(l.id).o||[]).some(g=>g.o.some(x=>g.n+': '+x[0]===o)));
+const load=d=>{if(!d||typeof d!=='object')return;S={...S,...d};S.cart=(S.cart||[]).filter(sah);S.lepas=S.lepas||[]};
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 window.claude?.hot?.snapshot?.(()=>S);
@@ -333,13 +359,13 @@ ${cabut?`<div class="gc"><div><h3>Cabutan bertuah</h3><p>Setiap belanja RM100 da
 
 <section class="w kat" id="katering"><div class="kt"><img src="gambar/katering.jpg" alt="Poster Katering Aiskrim Pak Hamzah" loading="lazy"><div><h2 class="big">Katering aiskrim, RM1 satu kon</h2><p>Untuk kenduri, hari keluarga dan majlis sekolah. Produk Muslim.</p><ul class="tk"><li><b>200 kon</b>RM200</li><li><b>500 kon</b>RM500, percuma 2 tub 1 liter</li><li><b>1000 kon</b>RM1000, percuma 2 tub 6 liter</li></ul><p class="kecil">Deposit 50%, 25% sebulan sebelum majlis dan 25% pada hari kejadian. Slot terhad.</p><a class="y" href="https://wa.me/${KAFE.whatsapp}?text=${encodeURIComponent('Hai '+KAFE.nama+', saya nak tanya pasal katering aiskrim.')}" target="_blank" rel="noopener">Tanya katering ${ic('go')}</a></div></div></section>
 
-<section class="w kat"><h2 class="big">Dari dapur Pak Hamzah</h2><div class="gal">${[['sushi-lebar','Sushi Dalam Kampung','sushi'],['satay','Satay ayam dan daging','satay-ayam'],['golden-egg','Golden Egg PHC','golden-egg'],['teppanyaki','Teppanyaki Udang','teppanyaki'],['kue-tiaw','Char Mamu Kue Tiaw Special','ckt-special']].map(([f,n,id])=>`<button data-open="${id}"><img src="gambar/${f}.jpg" alt="" loading="lazy"><span>${n}</span></button>`).join('')}</div></section>
+<section class="w kat"><h2 class="big">Dari dapur Pak Hamzah</h2><div class="gal">${[['sushi-lebar','Sushi Dalam Kampung','sushi'],['satay','Satay ayam dan daging','satay-ayam'],['golden-egg','Golden Egg PHC','golden-egg'],['teppanyaki','Teppanyaki','tep-ayam'],['kue-tiaw','Char Mamu Kue Tiaw Special','ckt-special']].map(([f,n,id])=>`<button data-open="${id}"><img src="gambar/${f}.jpg" alt="" loading="lazy"><span>${n}</span></button>`).join('')}</div></section>
 
 <section class="kisah"><div class="w"><img src="gambar/papan.jpg" alt="Papan tanda Pak Hamzah Cafe" loading="lazy"><div><h2 class="big">Malam‑malam jom makan di Pak Hamzah Cafe</h2><p>Buntu fikir nak makan apa? Jom singgah! Ada Chicken Grill, Asam Pedas, Sushi, Mee Kari Telur Puyuh, Satay, Lempeng dan macam‑macam lagi.</p><p>Jom makan sedap, kumpul sticker dan rebut peluang menang emas!</p><p><b>#pakhamzahcafe #makan2dapatemas #cafewajibsinggah #telokmasmelaka</b></p></div></div></section>
 
 <section class="w kat"><h2 class="big">Tiga cara untuk makan</h2><div class="tiga"><div class="box">${ic('pin')}<h3>Makan di kafe</h3><p>Datang ke Telok Mas, Melaka. Boleh order dari meja melalui laman ini.</p></div><div class="box">${ic('bag')}<h3>Ambil sendiri</h3><p>Pilih menu dan masa ambil, hantar order di WhatsApp, kemudian datang ambil.</p></div><div class="box">${ic('moto')}<h3>Penghantaran</h3><p>Cari Pak Hamzah Cafe dalam aplikasi:</p><div class="app"><span style="background:#087f3b;color:#fff">GrabFood</span><span style="background:#ffe600;color:#1b1405">MISI</span><span style="background:#c9115f;color:#fff">foodpanda</span></div></div></div></section>
 
-<section class="w kat"><h2 class="big">Soalan lazim</h2><div class="faq">${[['Hari apa kafe tutup?','Kami tutup setiap Rabu dan Khamis. Hari lain buka '+waktu()+'.'],['Boleh booking untuk ramai orang?','Boleh. Isi borang booking di atas atau WhatsApp kami. Lebih awal lebih baik.'],['Ada tempat parking?','Ada, parking selesa dan mudah.'],['Macam mana nak dapat emas?','Belanja RM50 ke atas dalam 1 resit, dapat 1 sticker. Kumpul 10 sticker untuk tebus Gold Bar 0.10g.'+(cabut?' Setiap belanja RM100 juga dapat 1 tiket cabutan bertuah Gold Bar 1 gram, sehingga 31 Disember 2026.':'')],['Boleh hantar ke rumah?','Order melalui GrabFood, MISI atau foodpanda.'],['Kenapa ada menu tertulis Tanya harga?','Masukkan sahaja dalam order. Kami beritahu harga di WhatsApp sebelum anda sahkan.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
+<section class="w kat"><h2 class="big">Soalan lazim</h2><div class="faq">${[['Hari apa kafe tutup?','Kami tutup setiap Rabu dan Khamis. Hari lain buka '+waktu()+'.'],['Boleh booking untuk ramai orang?','Boleh. Isi borang booking di atas atau WhatsApp kami. Lebih awal lebih baik.'],['Ada tempat parking?','Ada, parking selesa dan mudah.'],['Macam mana nak dapat emas?','Belanja RM50 ke atas dalam 1 resit, dapat 1 sticker. Kumpul 10 sticker untuk tebus Gold Bar 0.10g.'+(cabut?' Setiap belanja RM100 juga dapat 1 tiket cabutan bertuah Gold Bar 1 gram, sehingga 31 Disember 2026.':'')],['Boleh hantar ke rumah?','Order melalui GrabFood, MISI atau foodpanda.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
 
 <section class="visit" id="lokasi"><div class="w"><div><h2>Mari singgah ke Pak Hamzah Cafe</h2><p>${esc(alamat())}</p><div class="bt"><a class="y" href="${esc(peta())}" target="_blank" rel="noopener">Google Maps</a><a class="y pth" href="https://waze.com/ul?q=${encodeURIComponent(KAFE.alamat)}" target="_blank" rel="noopener">Waze</a></div></div>
 <div><h3>Waktu buka</h3><dl>${[5,6,0,1,2,3,4].map(d=>`<div class="${d===D().getUTCDay()?'ini':''}"><dt>${HARI[d]}</dt><dd>${KAFE.hariTutup.includes(d)?'Tutup':waktu().replace(' hingga ',' - ')}</dd></div>`).join('')}</dl></div>
@@ -385,7 +411,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-add],[data
  else if(t.id==='bgo'){const m=cekB();$('berr').textContent=m;$('berr').hidden=!m;if(m)e.preventDefault();else t.href=wb()}
  else if(d.dot)$('ban').scrollTo({left:d.dot*($('ban').clientWidth+14)});
  else if(d.q){const[i,n]=d.q.split(',').map(Number);if((S.cart[i].q+=n)<1)S.cart.splice(i,1);save();badge();drawOrder();document.querySelector(`[data-q="${d.q}"]`)?.focus()}
- else if(d.again){S.cart=S.lepas[d.again].c.filter(l=>by(l.id)&&!cuti(by(l.id))).map(l=>({...l}));save();location.hash==='#order'?show():location.hash='order'}
+ else if(d.again){S.cart=S.lepas[d.again].c.filter(sah).map(l=>({...l}));save();location.hash==='#order'?show():location.hash='order'}
  else if('x'in d)$('sheet').close();
  else if(d.pq){P.q=Math.max(1,P.q+ +d.pq);price()}
  else if('put'in d){put(P.id,P.o,P.q);$('sheet').close()}

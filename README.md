@@ -22,7 +22,6 @@ Buka `index.html` dan cari **UBAH DI SINI SAHAJA**.
 | Tukar gambar | letak fail dalam `gambar/`, ubah `foto` |
 
 ## Menu
-Harga dan gambar diambil daripada PDF MENU PHC (Ogos 2026). Kod kategori untuk `cuti`: grill, asam, ckt, sushi, jepun, satay, bakso, roti, cemilan, manis, minum, chiller.
+Dikemas kini Januari 2027. Kod kategori untuk `cuti`: grill, asam, ckt, sushi, jepun, satay, bakso, roti, cemilan, manis, minum, chiller.
 
-## Belum ada harga
-Teppanyaki Udang (`h:null`).
+Menu tanpa `foto` memaparkan ikon. Untuk letak gambar, tambah `foto:'gambar/nama.jpg'`.
